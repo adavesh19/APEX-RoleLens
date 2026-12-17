@@ -167,9 +167,24 @@ def explain_finding(
             }
         )
         return explanation
+    except ClientError as exc:
+        code = exc.response.get("Error", {}).get("Code", "ClientError")
+        msg = exc.response.get("Error", {}).get("Message", str(exc))
+        if code == "AccessDeniedException":
+            category = "Bedrock authorization error"
+        elif code in ("ValidationException", "ResourceNotFoundException"):
+            category = "Bedrock model/inference-profile validation error"
+        elif code in ("ThrottlingException", "ServiceQuotaExceededException"):
+            category = "Bedrock throttling error"
+        else:
+            category = f"Bedrock service error ({code})"
+        return build_deterministic_fallback(
+            operation,
+            simulation,
+            error_message=f"{category}: {msg}",
+        )
     except (
         NoCredentialsError,
-        ClientError,
         BotoCoreError,
         KeyError,
         ValueError,

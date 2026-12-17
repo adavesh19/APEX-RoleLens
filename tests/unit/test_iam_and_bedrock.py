@@ -115,3 +115,28 @@ def test_bedrock_valid_json_and_malformed_fallback() -> None:
     )
     assert fallback.ai_available is False
     assert fallback.error_message is not None
+
+
+def test_bedrock_error_classification() -> None:
+    op = _sample_op()
+    sim = simulate_iam_permission(
+        principal_arn="arn:aws:iam::123456789012:role/test",
+        action="s3:PutObject",
+        resource_arn=None,
+    )
+    for code, expected_prefix in [
+        ("AccessDeniedException", "Bedrock authorization error"),
+        ("ValidationException", "Bedrock model/inference-profile validation error"),
+        ("ThrottlingException", "Bedrock throttling error"),
+    ]:
+        mock_bedrock = MagicMock()
+        mock_bedrock.converse.side_effect = ClientError(
+            {"Error": {"Code": code, "Message": "detail"}},
+            "Converse",
+        )
+        res = explain_finding(
+            op, sim, bedrock_client=mock_bedrock, model_id="test-model"
+        )
+        assert res.ai_available is False
+        assert res.error_message is not None
+        assert res.error_message.startswith(expected_prefix)
