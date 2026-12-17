@@ -1,10 +1,20 @@
 # RoleLens Demo Guide (< 3 Minutes)
 
-- **0:00–0:20**: Introduce RoleLens (*Evidence-First AWS Permission Intelligence for Developers*) and Team APEX.
-- **0:20–0:45**: Show `examples/demo-app/winter_relief.py` (S3 `put_object`, DynamoDB `put_item`, SQS `send_message`).
-- **0:45–1:10**: Run `rolelens scan examples/demo-app/winter_relief.py` to show AST detection and IAM action mapping.
-- **1:10–1:40**: Run `rolelens check examples/demo-app/winter_relief.py -c examples/configs/rolelens.yaml` to show resource ARN resolution and IAM evaluation.
-- **1:40–2:10**: Show the structured explanation and least-privilege policy suggestion.
-- **2:10–2:35**: Show `.github/workflows/rolelens-pr.yml` and fork-safe PR summary output.
-- **2:35–2:55**: Run `pytest`, `ruff check .`, and `mypy src` and state IAM Policy Simulator limitations honestly.
-- **2:55–3:00**: Close with Team APEX and RoleLens.
+## Exact Terminal Commands
+```powershell
+.\.venv\Scripts\Activate.ps1
+rolelens version
+rolelens scan examples/demo-app/winter_relief.py
+rolelens check examples/demo-app/winter_relief.py -c examples/configs/rolelens.yaml
+pytest -v
+```
+
+## 3-Minute Walkthrough Script
+- **0:00–0:20 (Problem & Intro)**: "Hi, I'm Adavesh from Team APEX. Cloud developers often ship overly broad IAM permissions or hit runtime `AccessDenied` errors. RoleLens solves this with evidence-first AWS permission intelligence."
+- **0:20–0:45 (Winter Relief Demo App)**: Show `examples/demo-app/winter_relief.py`—a fictional winter-relief distribution service using S3 (`put_object`), DynamoDB (`put_item`), and SQS (`send_message`).
+- **0:45–1:10 (Static AST Scan)**: Run `rolelens scan examples/demo-app/winter_relief.py`. Highlight that RoleLens parses Python AST without executing code and maps each call to `s3:PutObject`, `dynamodb:PutItem`, and `sqs:SendMessage`.
+- **1:10–1:40 (Config & IAM Simulation)**: Run `rolelens check examples/demo-app/winter_relief.py -c examples/configs/rolelens.yaml` (and `--live-aws` when authenticated). Show exact resource ARN resolution and IAM Policy Simulator decisions.
+- **1:40–2:10 (Least-Privilege & Deterministic Fallback)**: Show the generated least-privilege policy suggestion and explain honestly that when Bedrock is unavailable, RoleLens falls back to deterministic explanations without inventing evidence.
+- **2:10–2:35 (GitHub PR Workflow)**: Show `.github/workflows/rolelens-pr.yml`—read-only permissions, fork PR credential isolation, and Markdown job summaries.
+- **2:35–2:55 (Quality & Limitations)**: Run `pytest -v`, `ruff check .`, and `mypy src`, and note IAM Policy Simulator scope limitations.
+- **2:55–3:00 (Close)**: "That's RoleLens by Team APEX—evidence-first AWS permission intelligence."

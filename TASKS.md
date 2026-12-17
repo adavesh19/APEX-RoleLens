@@ -1,12 +1,11 @@
 # Tasks
 
 ## Completed
-- [x] Inspect workspace and verify Git remote
-- [x] Configure Python 3.12 environment, `pytest`, `ruff`, and `mypy`
-- [x] Create project structure, documentation, and tracking files
-- [x] Configure `.env.example` and typed `Settings`
-- [x] Add GitHub Actions CI workflow
-
-## Up Next (Awaiting Approval)
-- [ ] Design and implement the core analyser module
-- [ ] Add unit and integration tests for the core analyser
+- [x] Static AST analyzer (`s3:PutObject`, `dynamodb:PutItem`, `sqs:SendMessage`)
+- [x] `rolelens.yaml` schema validation & ARN resource resolver
+- [x] AWS IAM Policy Simulator integration
+- [x] Amazon Bedrock Converse integration with deterministic fallback & error classification
+- [x] Typer CLI (`scan`, `check`, `report`, `version`) & Markdown/JSON reporting
+- [x] Fork-safe GitHub Actions PR workflow
+- [x] Security policy, threat model, AWS setup guide, and <3-minute demo guide
+- [x] Unit tests, Ruff linting, and strict Mypy type checking
