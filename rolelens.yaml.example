@@ -1,0 +1,18 @@
+version: 1
+
+services:
+  winter-relief-api:
+    role_arn: ${ROLELENS_ROLE_ARN}
+
+    resources:
+      s3_buckets:
+        winter-reports: ${WINTER_REPORTS_BUCKET_ARN}
+
+      dynamodb_tables:
+        relief-inventory: ${RELIEF_TABLE_ARN}
+
+      sqs_queues:
+        delivery-alerts: ${DELIVERY_QUEUE_ARN}
+
+    checks:
+      - iam_permissions

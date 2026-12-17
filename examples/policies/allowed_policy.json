@@ -1,0 +1,19 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ExampleLeastPrivilegeAllow",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "dynamodb:PutItem",
+        "sqs:SendMessage"
+      ],
+      "Resource": [
+        "arn:aws:s3:::winter-reports/2026/*",
+        "arn:aws:dynamodb:us-east-1:123456789012:table/relief-inventory",
+        "arn:aws:sqs:us-east-1:123456789012:delivery-alerts"
+      ]
+    }
+  ]
+}

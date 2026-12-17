@@ -1,0 +1,19 @@
+# Example RoleLens configuration for the Winter Relief demo app.
+version: 1
+
+services:
+  winter-relief-api:
+    role_arn: arn:aws:iam::123456789012:role/winter-relief-lambda-role
+
+    resources:
+      s3_buckets:
+        winter-reports: arn:aws:s3:::winter-reports
+
+      dynamodb_tables:
+        relief-inventory: arn:aws:dynamodb:us-east-1:123456789012:table/relief-inventory
+
+      sqs_queues:
+        delivery-alerts: arn:aws:sqs:us-east-1:123456789012:delivery-alerts
+
+    checks:
+      - iam_permissions
